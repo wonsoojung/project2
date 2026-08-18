@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Tree Garden"
+description = "An interactive 3D web experience built with Three.js. A tree is displayed in the center of the screen, and the user can water it using a button on the left side. Watering triggers a water droplet animation and causes the tree to grow gradually over time."
+version = "1.0.0"
+id = "artifacts/tree-garden"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20101
+
+[services.development]
+run = "pnpm --filter @workspace/tree-garden run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tree-garden", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/tree-garden/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20101"
+BASE_PATH = "/"
